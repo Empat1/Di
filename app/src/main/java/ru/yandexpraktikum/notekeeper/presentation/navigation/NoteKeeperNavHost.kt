@@ -14,28 +14,30 @@ import ru.yandexpraktikum.add_note.presentation.AddNoteScreen
 import ru.yandexpraktikum.add_note.presentation.AddNoteViewModel
 import ru.yandexpraktikum.all_notes.presentation.AllNotesScreen
 import ru.yandexpraktikum.all_notes.presentation.AllNotesViewModel
+import ru.yandexpraktikum.notekeeper.di.AppComponent
 import ru.yandexpraktikum.notekeeper.di.AppContainer
 
 @Composable
 fun NoteKeeperNavHost(
-    appContainer: AppContainer,
+    appContainer: AppComponent,
     navController: NavHostController
 ) {
+
+    val componentProvider = appContainer.componentProvider()
+
     NavHost(
         navController = navController,
         startDestination = Screen.AllNotes.route
     ) {
         composable(route = Screen.AllNotes.route) {
-            var allNotesContainer by remember { mutableStateOf<Any?>(null) }
+            val allNotesContainer = componentProvider.initAllNotesComponent()
             DisposableEffect(Unit) {
-                allNotesContainer = appContainer.getAllNotesContainer()
                 onDispose {
-                    appContainer.releaseAllNotesContainer()
-                    allNotesContainer = null
+                    componentProvider.clearAddNoteComponent()
                 }
             }
             val vm: AllNotesViewModel = viewModel(
-                factory = appContainer.getAllNotesContainer()?.getAllNotesViewModelFactory()
+                factory = allNotesContainer.allNoteViewModelFactory()
             )
             AllNotesScreen(
                 viewModel = vm,
@@ -45,16 +47,14 @@ fun NoteKeeperNavHost(
             )
         }
         composable(route = Screen.AddNote.route) {
-            var addNoteContainer by remember { mutableStateOf<Any?>(null) }
+            val addNoteContainer = componentProvider.initAddNoteComponent()
             DisposableEffect(Unit) {
-                addNoteContainer = appContainer.getAddNoteContainer()
                 onDispose {
-                    appContainer.releaseAddNoteContainer()
-                    addNoteContainer = null
+                    componentProvider.clearAddNoteComponent()
                 }
             }
             val vm: AddNoteViewModel = viewModel(
-                factory = appContainer.getAddNoteContainer()?.getAddNoteViewModelFactory()
+                factory = addNoteContainer.addNoteViewModelFactory()
             )
             AddNoteScreen(
                 viewModel = vm,
