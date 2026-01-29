@@ -1,14 +1,7 @@
 package ru.yandexpraktikum.notekeeper
 
 import android.app.Application
-import ru.yandexpraktikum.notekeeper.di.AppComponent
-import ru.yandexpraktikum.notekeeper.di.DaggerAppComponent
+import dagger.hilt.android.HiltAndroidApp
 
-class NoteKeeperApp: Application() {
-    lateinit var component: AppComponent
-
-    override fun onCreate() {
-        super.onCreate()
-        component = DaggerAppComponent.factory().create(this)
-    }
-}
+@HiltAndroidApp
+class NoteKeeperApp: Application()
