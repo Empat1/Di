@@ -13,8 +13,10 @@ import ru.yandexpraktikum.core.domain.repository.NotesRepository
 interface AllNoteModule {
 
     @Binds
+    @AllNoteScope
     fun binDeleteNoteInteractorImp(impl: DeleteNoteInteractorImpl) : DeleteNoteInteractor
 
     @Binds
+    @AllNoteScope
     fun bindFetchAllNotesInteractor(impl: FetchAllNotesInteractorImpl) : FetchAllNotesInteractor
 }

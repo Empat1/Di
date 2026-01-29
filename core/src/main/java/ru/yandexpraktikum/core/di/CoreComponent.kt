@@ -8,14 +8,14 @@ import ru.yandexpraktikum.core.presentation.mappers.PresentationNoteMapper
 import javax.inject.Singleton
 
 @Singleton
-@Component(modules = [CoreModule::class])
+@Component()
 interface CoreComponent {
 
-    fun notesRepository(): NotesRepository
-    fun presentationNoteMapper(): PresentationNoteMapper
-
-    @Component.Factory
-    interface Factory {
-        fun create(@BindsInstance context: Context): CoreComponent
-    }
+//    fun notesRepository(): NotesRepository
+//    fun presentationNoteMapper(): PresentationNoteMapper
+//
+//    @Component.Factory
+//    interface Factory {
+//        fun create(@BindsInstance context: Context): CoreComponent
+//    }
 }

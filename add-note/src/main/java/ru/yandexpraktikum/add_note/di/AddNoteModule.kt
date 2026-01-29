@@ -10,6 +10,7 @@ import ru.yandexpraktikum.add_note.domain.interactors.AddNoteInteractorImpl
 interface AddNoteModule {
 
     @Binds
+    @AddNoteScope
     fun bindNoteInteractor(impl: AddNoteInteractorImpl) : AddNoteInteractor
 
 }

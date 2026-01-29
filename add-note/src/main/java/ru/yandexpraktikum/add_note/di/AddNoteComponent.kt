@@ -1,20 +1,20 @@
 package ru.yandexpraktikum.add_note.di
 
 import dagger.Component
+import dagger.Subcomponent
 import ru.yandexpraktikum.add_note.presentation.AddNoteViewModelFactory
-import ru.yandexpraktikum.core.di.CoreComponent
 
+import ru.yandexpraktikum.core.di.CoreComponent
 @AddNoteScope
-@Component(
+@Subcomponent(
     modules = [AddNoteModule::class],
-    dependencies = [CoreComponent::class]
 )
-interface AddNoteComponent {
+interface AddNoteSubcomponent {
 
     fun addNoteViewModelFactory(): AddNoteViewModelFactory
 
-    @Component.Factory
+    @Subcomponent.Factory
     interface Factory {
-        fun create(coreComponent: CoreComponent): AddNoteComponent
+        fun create(): AddNoteSubcomponent
     }
 }

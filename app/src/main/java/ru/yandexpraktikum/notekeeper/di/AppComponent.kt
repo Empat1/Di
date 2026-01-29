@@ -3,15 +3,20 @@ package ru.yandexpraktikum.notekeeper.di
 import android.content.Context
 import dagger.BindsInstance
 import dagger.Component
-import jakarta.inject.Singleton
+import ru.yandexpraktikum.add_note.di.AddNoteSubcomponent
+import ru.yandexpraktikum.all_notes.di.AllNoteSubcomponent
+import ru.yandexpraktikum.core.di.CoreModule
+import javax.inject.Singleton
 
 @Singleton
 @Component(
-    modules = [AppModule::class]
+    modules = [CoreModule::class]
 )
 interface AppComponent {
 
-    fun componentProvider(): ComponentProvider
+    fun getAddNoteSubcomponent() : AddNoteSubcomponent.Factory
+
+    fun getAllNoteSubcomponent() : AllNoteSubcomponent.Factory
 
     @Component.Factory
     interface Factory {
